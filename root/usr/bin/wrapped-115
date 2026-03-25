@@ -1,0 +1,28 @@
+#!/bin/bash
+
+BIN=/usr/local/115Browser
+
+# 切换到正确目录
+cd $BIN || exit 1
+
+# Cleanup
+if ! pgrep chrome > /dev/null; then
+  rm -f $HOME/user-data/Singleton*
+fi
+
+# Run
+$BIN/115Browser --no-sandbox \
+        --test-type \
+        --disable-backgrounding-occluded-windows \
+#        --load-extension=/usr/local/115Cookie \
+        --user-data-dir=/config/user-data \
+        --start-maximized \
+#        --app="https://www.baidu.com" \
+        --lang=zh-CN \
+        --enable-features=ParallelDownloading \
+        --no-default-browser-check \
+        --disable-breakpad \
+        --disable-cache \
+        --disable-logging \
+        --disable-notifications \
+        "$@" > /dev/null 2>&1

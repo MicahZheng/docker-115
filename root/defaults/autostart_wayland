@@ -1,0 +1,2 @@
+#!/bin/bash
+wrapped-115 --enable-features=UseOzonePlatform --ozone-platform=wayland ${CHROME_CLI}

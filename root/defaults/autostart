@@ -1,0 +1,2 @@
+#!/bin/bash
+wrapped-115 ${CHROME_CLI}
